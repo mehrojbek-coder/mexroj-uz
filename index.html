@@ -270,5 +270,35 @@ body{background:radial-gradient(ellipse at 78% 5%,#26282b 0,transparent 30%),#10
   document.querySelectorAll('[data-count]').forEach(function(el){counterIO.observe(el);});
 })();
 </script>
+<button id="music" type="button" aria-label="Fon musiqasi" aria-pressed="false">🔇</button>
+<style>
+#music{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff33;background:#1c201d;color:#fff;font-size:18px;cursor:pointer;box-shadow:0 8px 24px -8px #0008}
+</style>
+<script>
+/* Sokin fon ohangi: fayl yo'q, brauzerning o'zi yasaydi */
+(function(){
+var btn=document.getElementById('music'),AC=window.AudioContext||window.webkitAudioContext;
+if(!AC){btn.remove();return}
+var ctx,out,timer,on=false,next=0,step=0;
+var chords=[[220,261.63,329.63,392],[174.61,220,261.63,329.63],[261.63,329.63,392,493.88],[196,246.94,293.66,329.63]];
+function note(f,t,len,vol,type){var o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+len*.3);g.gain.linearRampToValueAtTime(0,t+len);
+o.connect(g);g.connect(out);o.start(t);o.stop(t+len+.05)}
+function plan(){while(next<ctx.currentTime+1){var c=chords[step%4];
+c.forEach(function(f){note(f,next,7,.05,'sine')});note(c[0]/2,next,7,.07,'triangle');
+for(var i=0;i<4;i++)note(c[(i*3+step)%4]*2,next+.8+i*1.5,1.3,.025,'sine');next+=6;step++}}
+function show(){btn.textContent=on?'🔊':'🔇';btn.setAttribute('aria-pressed',on)}
+function play(){if(!ctx){ctx=new AC();var lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;out=ctx.createGain();out.gain.value=.8;out.connect(lp);lp.connect(ctx.destination)}
+ctx.resume();on=true;next=Math.max(next,ctx.currentTime+.1);plan();clearInterval(timer);timer=setInterval(plan,300);show()}
+function stop(){on=false;clearInterval(timer);if(ctx)ctx.suspend();show()}
+function off(){try{return localStorage.getItem('music')==='off'}catch(e){return false}}
+function save(v){try{localStorage.setItem('music',v)}catch(e){}}
+var events=['click','touchend','keydown'];
+function first(e){if(e.target===btn)return;events.forEach(function(n){removeEventListener(n,first)});if(!off()&&!on)play()}
+events.forEach(function(n){addEventListener(n,first)});
+btn.addEventListener('click',function(){if(on){stop();save('off')}else{play();save('on')}});
+document.addEventListener('visibilitychange',function(){if(!on)return;if(document.hidden)ctx.suspend();else ctx.resume()});
+})();
+</script>
 </body>
 </html>
