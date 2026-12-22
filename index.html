@@ -2,211 +2,121 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mehrojbek — Padshax Owner | dasturchi</title>
-<meta name="description" content="Mehrojbek: Telegram botlar, Mini App va web loyihalar. Almex Mafia va Dasturxon muallifi.">
-<meta property="og:title" content="Mehrojbek — Padshax Owner">
-<meta property="og:description" content="Telegram botlar, Mini App va web loyihalar.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mehrojbek — Backend dasturchi</title>
+<meta name="description" content="Mehrojbek — Telegram botlar, Mini App va web xizmatlar yaratuvchi dasturchi.">
+<meta property="og:title" content="Mehrojbek — Backend dasturchi">
+<meta property="og:description" content="Telegram botlar, Mini App va web xizmatlar.">
 <meta property="og:url" content="https://mexroj.uz">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#0b0d17">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0d17'/%3E%3Cpath d='M12 44l-3-24 13 10 10-16 10 16 13-10-3 24z' fill='%23f2c265'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0e1013">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161a20'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='17' text-anchor='middle' fill='%237aa2f7'%3Em_%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0e1013;--panel:#14171c;--line:#252a32;--text:#e6e8eb;--mute:#98a1ad;--acc:#7aa2f7;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;background:rgba(14,16,19,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:2;padding-top:env(safe-area-inset-top)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px;gap:12px}
+.logo{font:600 15px var(--mono)}.logo i{color:var(--acc);font-style:normal}
+.menu{display:flex;gap:22px;font-size:14px;color:var(--mute)}.menu a:hover{color:var(--text)}
+header{padding:88px 0 72px}
+.role{font:14px var(--mono);color:var(--acc)}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.15;letter-spacing:-.025em;margin:12px 0 18px}
+header p{color:var(--mute);font-size:18px;max-width:600px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{padding:11px 20px;border:1px solid var(--line);border-radius:8px;font-size:15px;font-weight:550;text-align:center}
+.btn:hover{border-color:var(--mute)}.btn.main{background:var(--text);color:var(--bg);border-color:var(--text)}
+section{border-top:1px solid var(--line);padding:56px 0;scroll-margin-top:60px}
+h2{font:600 13px var(--mono);color:var(--mute);margin-bottom:28px}
+.project{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px}
+.project+.project{margin-top:18px}
+.project .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h3{font-size:21px;letter-spacing:-.01em}
+.kind{font:12px var(--mono);color:var(--mute)}
+.project>p{color:var(--mute);margin:10px 0 14px}
+ul.facts{padding-left:18px;margin-bottom:18px}ul.facts li{margin:3px 0}ul.facts li::marker{color:var(--acc)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font:12px var(--mono);border:1px solid var(--line);border-radius:6px;padding:3px 9px;color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--acc)}
+.links a:hover{text-decoration:underline}
+dl{display:grid;grid-template-columns:180px 1fr;row-gap:16px}
+dt{color:var(--mute);font-size:14px}
+.contact p{color:var(--mute);margin-bottom:22px;max-width:520px}
+footer{border-top:1px solid var(--line);padding:24px 0 calc(32px + env(safe-area-inset-bottom));font:12px var(--mono);color:var(--mute)}
+@media (max-width:640px){
+ header{padding:52px 0 48px}section{padding:40px 0}.wrap{padding:0 18px}.project{padding:20px}
+ .menu{gap:16px;font-size:13px}.logo span{display:none}
+ .cta{display:grid;grid-template-columns:1fr}
+ dl{grid-template-columns:1fr;row-gap:4px}dd{margin-bottom:14px}
+ .links a{padding:6px 0}
+}
+.ios .btn{border-radius:12px;padding:13px 20px}.ios .project{border-radius:16px}
+.android .btn{border-radius:24px}.android .project{border-radius:16px}
+</style>
 <script>
 (function(){var u=navigator.userAgent,q=(location.search.match(/[?&]ko=(ios|android|desktop)/)||[])[1];
-var p=q||(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(u)?'android':'desktop');
-document.documentElement.className=p;})();
+document.documentElement.className=q||(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(u)?'android':'desktop');})();
 </script>
-<style>
-:root{--bg:#0b0d17;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);--text:#f3f1ea;--mute:#9b9db4;--gold:#f2c265}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg) radial-gradient(900px 500px at 50% -120px,rgba(242,194,101,.17),transparent 70%) no-repeat;color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
-main{max-width:680px;margin:0 auto;padding:56px 20px 40px}
-header{text-align:center}
-.crown{width:84px;height:84px;margin:0 auto 20px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(160deg,#1c1f33,#10121f);border:1px solid rgba(242,194,101,.45);box-shadow:0 12px 40px rgba(242,194,101,.18)}
-h1{font-size:clamp(38px,11vw,60px);line-height:1.1;letter-spacing:-.02em}
-.sub{color:var(--gold);font-weight:600;margin-top:8px}
-.lead{color:var(--mute);max-width:440px;margin:16px auto 0}
-.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-.btn{padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--text);transition:transform .15s,border-color .15s}
-.btn.main{background:var(--gold);color:#1a1407;border-color:var(--gold)}
-.btn:hover{transform:translateY(-2px)}
-h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:56px 0 14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
-.card+.card{margin-top:14px}
-.card h3{font-size:21px}
-.card p{color:var(--mute);margin-top:6px}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.links a{font-size:14px;padding:8px 14px;border-radius:12px;background:rgba(242,194,101,.11);color:var(--gold);text-decoration:none}
-.links a:hover{background:rgba(242,194,101,.22)}
-.skills{display:flex;flex-wrap:wrap;gap:8px}
-.skills span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px}
-a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-footer{text-align:center;color:var(--mute);font-size:13px;margin-top:56px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-
-/* iOS: katta sarlavha, guruhlangan ro'yxat */
-.ios body{background:#000;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-.ios main{padding:calc(32px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
-.ios header{text-align:left}
-.ios .crown{margin:0 0 16px;width:72px;height:72px;border-radius:17px;background:linear-gradient(180deg,#2c2c2e,#1c1c1e);border:0;box-shadow:none}
-.ios h1{font-size:34px;letter-spacing:.01em}
-.ios .lead{margin:10px 0 0;color:#8e8e93}
-.ios .cta{display:grid;grid-template-columns:1fr;gap:10px}
-.ios .btn{border:0;border-radius:14px;padding:15px;text-align:center;background:#1c1c1e;color:var(--gold)}
-.ios .btn.main{background:var(--gold);color:#1a1407}
-.ios .btn:active{opacity:.6;transform:none}
-.ios h2{font-size:13px;font-weight:400;letter-spacing:.02em;margin:34px 16px 8px;color:#8e8e93}
-.ios .card{background:#1c1c1e;border:0;border-radius:14px;padding:16px 16px 0}
-.ios .card h3{font-size:17px}
-.ios .card p{font-size:15px;color:#8e8e93}
-.ios .links{display:block;margin:12px 0 0}
-.ios .links a{display:flex;justify-content:space-between;background:none;border-radius:0;border-top:.5px solid #38383a;padding:12px 0;font-size:17px;color:#fff}
-.ios .links a::after{content:"\203A";color:#636366}
-.ios .skills span{background:#1c1c1e;border:0;border-radius:10px}
-/* Android: Material uslubi */
-.android body{background:#15130f;font-family:Roboto,system-ui,sans-serif}
-.android main{padding:24px 16px 110px}
-.android header{text-align:left;background:#3b2f14;border-radius:28px;padding:24px}
-.android .crown{margin:0 0 16px;width:64px;height:64px;border-radius:50%;background:#f2c265;border:0;box-shadow:none}
-.android .crown path,.android .crown rect{fill:#2a1f05}
-.android h1{font-size:36px;font-weight:500;letter-spacing:0}
-.android .lead{margin:10px 0 0;color:#d8ceb8}
-.android .btn{border-radius:100px;font-weight:500;border-color:#998f7a;color:var(--gold)}
-.android .btn.main{color:#2a1f05;position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:5;border-radius:18px;padding:17px 22px;box-shadow:0 6px 18px rgba(0,0,0,.55)}
-.android .btn:active{transform:scale(.97)}
-.android h2{font-size:14px;font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--gold);margin:32px 8px 12px}
-.android .card{background:#221f18;border:0;border-radius:16px}
-.android .links a{border-radius:8px;background:none;border:1px solid #4d4638;color:#ece2cc;font-weight:500}
-.android .skills span{border-radius:8px;border-color:#4d4638}
-/* Kompyuter: chapda profil, o'ngda loyihalar */
-@media (min-width:900px){
-.desktop main{max-width:1100px;display:grid;grid-template-columns:380px 1fr;column-gap:64px;align-content:start;padding:72px 40px}
-.desktop header{grid-column:1;grid-row:1/span 8;position:sticky;top:72px;align-self:start;text-align:left}
-.desktop .crown,.desktop .lead{margin-left:0}
-.desktop .cta{justify-content:flex-start}
-.desktop main>h2,.desktop main>.card,.desktop main>.skills,.desktop main>footer{grid-column:2}
-.desktop main>h2:first-of-type{margin-top:0}
-.desktop .card:hover{border-color:rgba(242,194,101,.45)}
-.desktop footer{text-align:left}
-}
-
-/* effektlar */
-#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.ios body,.android body,body{position:relative;isolation:isolate}
-html{background:#07080f}
-body,.ios body,.android body{background-color:transparent}
-.glow{position:fixed;z-index:-1;width:70vmax;height:70vmax;border-radius:50%;filter:blur(80px);opacity:.22;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
-.g1{background:radial-gradient(circle,#f2a93b,transparent 65%);top:-35vmax;left:-20vmax}
-.g2{background:radial-gradient(circle,#6a3df0,transparent 65%);bottom:-35vmax;right:-25vmax;animation-delay:-7s}
-@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.12)}}
-.crown,.ios .crown,.android .crown,.desktop .crown{position:relative;width:112px;height:112px;border-radius:50%;border:0;background:none;box-shadow:0 0 60px rgba(242,194,101,.35);animation:float 4s ease-in-out infinite}
-.crown::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#f2c265,#7b4dff,#ff5c7a,#f2c265);animation:spin 5s linear infinite}
-.crown::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#10111d}
-.crown svg{position:relative;z-index:1;width:60px;height:60px}
-.android .crown path,.android .crown rect{fill:#f2c265}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes float{50%{transform:translateY(-8px)}}
-h1{background:linear-gradient(100deg,#fff 20%,#f2c265 40%,#fff6df 50%,#f2c265 60%,#fff 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;padding-bottom:4px}
-@keyframes shine{to{background-position:-250% 0}}
-.typed{display:block;min-height:26px;color:#c9c3ff;font-weight:600;margin-top:12px}
-.typed::after{content:"|";color:var(--gold);animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:32px}
-.stats div{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:14px 6px;text-align:center}
-.stats b{display:block;font-size:24px;color:var(--gold);white-space:nowrap}
-.stats span{font-size:12px;color:var(--mute)}
-.card{position:relative;overflow:hidden;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.card>.art{display:block;width:calc(100% + 44px);margin:-22px -22px 16px;height:auto}
-.ios .card>.art{width:calc(100% + 32px);margin:-16px -16px 14px}
-.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px circle at var(--x,-300px) var(--y,-300px),rgba(242,194,101,.16),transparent 70%)}
-.twinkle{animation:blink2 3s ease-in-out infinite}
-@keyframes blink2{50%{opacity:.25}}
-.steam{animation:steam 3s ease-in-out infinite}
-@keyframes steam{50%{transform:translateY(-6px);opacity:.3}}
-.btn.main{animation:pulse 2.4s ease-out infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,194,101,.55)}70%,100%{box-shadow:0 0 0 16px rgba(242,194,101,0)}}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s}
-.rv.on{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.rv{opacity:1;transform:none}}
-</style>
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas><div class="glow g1"></div><div class="glow g2"></div>
-<main>
+<nav><div class="wrap">
+  <a class="logo" href="#"><i>~/</i>mexroj<span>.uz</span></a>
+  <div class="menu"><a href="#loyihalar">Loyihalar</a><a href="#stack">Texnologiyalar</a><a href="#aloqa">Aloqa</a></div>
+</div></nav>
+<main class="wrap">
 <header>
-  <div class="crown" aria-hidden="true"><svg width="46" height="46" viewBox="0 0 64 64"><path d="M12 46l-4-28 14 11 10-17 10 17 14-11-4 28z" fill="#f2c265"/><rect x="12" y="50" width="40" height="5" rx="2" fill="#f2c265"/></svg></div>
+  <div class="role">Backend dasturchi</div>
   <h1>Mehrojbek</h1>
-  <p class="sub">Padshax Owner · dasturchi</p>
-  <p class="lead">G'oyadan tayyor mahsulotgacha: bot, o'yin va saytlar.</p>
-  <span class="typed" aria-label="Telegram botlar, Mini App, web saytlar"></span>
+  <p>Telegram botlar, Mini App va web xizmatlar yarataman: arxitekturadan serverga joylash va qo'llab-quvvatlashgacha.</p>
   <div class="cta">
-    <a class="btn main" href="https://t.me/Mexxroj">Telegram'da yozish</a>
-    <a class="btn" href="#loyihalar">Loyihalarim</a>
-  </div>
-  <div class="stats">
-    <div><b data-n="70000" data-s="+">70 000+</b><span>foydalanuvchi</span></div>
-    <div><b data-n="2">2</b><span>Mafia bot</span></div>
-    <div><b data-n="8">8</b><span>tilda o'yin</span></div>
+    <a class="btn main" href="https://t.me/Mexxroj">Bog'lanish</a>
+    <a class="btn" href="#loyihalar">Loyihalarni ko'rish</a>
   </div>
 </header>
 
-<h2 id="loyihalar">Loyihalar</h2>
-<article class="card">
-  <svg class="art" viewBox="0 0 400 150" aria-hidden="true"><defs><linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2a1650"/><stop offset="1" stop-color="#7a1f3d"/></linearGradient></defs><rect width="400" height="150" fill="url(#n)"/><circle cx="322" cy="44" r="24" fill="#ffe9b0"/><circle cx="311" cy="37" r="21" fill="#361a52"/><g fill="#fff"><circle class="twinkle" cx="40" cy="28" r="1.6"/><circle class="twinkle" style="animation-delay:-1s" cx="120" cy="50" r="1.3"/><circle class="twinkle" style="animation-delay:-2s" cx="232" cy="24" r="1.8"/><circle class="twinkle" cx="375" cy="80" r="1.4"/></g><path fill="#0d0a18" d="M0 150V100h30V78h26v22h22V62h18v-12h10v12h18v48h30V88h34v-22h26v40h30V72h22V58h12v14h20v34h36V90h30v16h36v44z"/><g fill="#ffd36b"><rect class="twinkle" x="92" y="74" width="5" height="7"/><rect x="108" y="92" width="5" height="7"/><rect x="190" y="78" width="5" height="7"/><rect class="twinkle" style="animation-delay:-1.5s" x="262" y="84" width="5" height="7"/></g><path fill="#05040b" d="M150 150c0-30 14-42 36-42s36 12 36 42zM160 92h52v5h-52zm12 0c0-18 4-22 14-18 10-4 14 0 14 18zM176 96h20v9a10 10 0 0 1-20 0z"/></svg>
-  <h3>Almex Mafia</h3>
-  <p>Telegram guruhlarida o'ynaladigan Mafia o'yini. Tun tushadi, rollar tarqatiladi, shahar uxlaydi.</p>
-  <div class="links">
-    <a href="https://t.me/AlmexBlackBot">Almex Black</a>
-    <a href="https://t.me/AlmexMafiaBot">Almex Mafia</a>
-    <a href="https://t.me/almexnews">Yangiliklar</a>
-    <a href="https://almexuz.com">almexuz.com</a>
-  </div>
-</article>
-<article class="card">
-  <svg class="art" viewBox="0 0 400 150" aria-hidden="true"><rect width="400" height="150" fill="#14403a"/><ellipse cx="200" cy="170" rx="230" ry="110" fill="#8c1f2b"/><ellipse cx="200" cy="170" rx="205" ry="94" fill="none" stroke="#f2c265" stroke-width="3" stroke-dasharray="4 8"/><ellipse cx="200" cy="100" rx="70" ry="24" fill="#f7efe0"/><ellipse cx="200" cy="95" rx="50" ry="15" fill="#d99a3d"/><g fill="#fff3c4"><ellipse cx="186" cy="93" rx="9" ry="4"/><ellipse cx="212" cy="97" rx="9" ry="4"/></g><g stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"><path class="steam" d="M184 74c-8-10 8-14 0-24"/><path class="steam" style="animation-delay:-1s" d="M202 70c-8-10 8-14 0-24"/><path class="steam" style="animation-delay:-2s" d="M220 74c-8-10 8-14 0-24"/></g><circle cx="80" cy="112" r="26" fill="#f7efe0"/><g fill="#7a3fb0"><circle cx="72" cy="106" r="8"/><circle cx="86" cy="107" r="8"/><circle cx="79" cy="118" r="8"/></g><circle cx="320" cy="112" r="26" fill="#f7efe0"/><g fill="#e8572a"><circle cx="312" cy="108" r="11"/><circle cx="330" cy="116" r="11"/></g><g fill="#fff"><circle class="twinkle" cx="50" cy="30" r="2"/><circle class="twinkle" style="animation-delay:-1s" cx="132" cy="44" r="2"/><circle class="twinkle" style="animation-delay:-2s" cx="290" cy="26" r="2"/><circle class="twinkle" cx="356" cy="52" r="2"/></g></svg>
-  <h3>Dasturxon</h3>
-  <p>Yangi yil do'stlik sinovi: do'stlaringiz sizni qanchalik bilishini tekshiring.</p>
-  <div class="links"><a href="https://almexuz.com/dasturxon">Dasturxonni ochish</a></div>
-</article>
+<section id="loyihalar">
+  <h2>Loyihalar</h2>
+  <article class="project">
+    <div class="top"><h3>Almex Mafia</h3><span class="kind">Telegram o'yin platformasi</span></div>
+    <p>Telegram guruhlarida o'ynaladigan ko'p o'yinchili Mafia o'yini.</p>
+    <ul class="facts">
+      <li>70 000 dan ortiq foydalanuvchi</li>
+      <li>Ikki bot, umumiy hamyon va Pro obuna</li>
+      <li>Docker asosida serverda ishlaydi</li>
+    </ul>
+    <div class="tags"><span>Python</span><span>aiogram</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span><span>Caddy</span></div>
+    <div class="links"><a href="https://t.me/AlmexBlackBot">Almex Black</a><a href="https://t.me/AlmexMafiaBot">Almex Mafia</a><a href="https://t.me/almexnews">Yangiliklar</a><a href="https://almexuz.com">almexuz.com</a></div>
+  </article>
+  <article class="project">
+    <div class="top"><h3>Dasturxon</h3><span class="kind">Web ilova</span></div>
+    <p>Yangi yil do'stlik sinovi: foydalanuvchi savollarga javob beradi, do'stlari uni qanchalik bilishini tekshiradi.</p>
+    <ul class="facts">
+      <li>Tashqi paketlarsiz yengil API</li>
+      <li>Botlardan alohida, resursi cheklangan xizmat sifatida ishlaydi</li>
+    </ul>
+    <div class="tags"><span>TypeScript</span><span>Bun</span><span>SQLite</span><span>Docker</span></div>
+    <div class="links"><a href="https://almexuz.com/dasturxon">Ochish</a></div>
+  </article>
+</section>
 
-<h2>Nima qilaman</h2>
-<div class="skills"><span>Telegram botlar</span><span>Mini App</span><span>Web saytlar</span><span>Python</span><span>C++</span><span>Java</span></div>
+<section id="stack">
+  <h2>Texnologiyalar</h2>
+  <dl>
+    <dt>Tillar</dt><dd>Python, TypeScript, C++, Java</dd>
+    <dt>Backend</dt><dd>aiogram, FastAPI, Telegram Bot API, Mini App</dd>
+    <dt>Ma'lumotlar bazasi</dt><dd>PostgreSQL, Redis, SQLite</dd>
+    <dt>Infratuzilma</dt><dd>Docker, Caddy, DigitalOcean, Railway</dd>
+  </dl>
+</section>
 
-<h2>Aloqa</h2>
-<article class="card">
-  <div class="links" style="margin-top:0">
-    <a href="https://t.me/Mexxroj">Telegram: @Mexxroj</a>
-  </div>
-</article>
-
-<footer>© 2026 mexroj.uz</footer>
+<section id="aloqa" class="contact">
+  <h2>Aloqa</h2>
+  <p>Bot yoki web loyiha kerakmi? Telegram orqali yozing.</p>
+  <a class="btn main" href="https://t.me/Mexxroj">@Mexxroj</a>
+</section>
 </main>
-<script>
-(function(){
-var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var c=document.getElementById('sky'),x=c.getContext('2d'),W,H,st=[],m=null,sh=null;
-function size(){var d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
-st=[];for(var i=0;i<Math.min(110,W*H/9000);i++)st.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.4,v:Math.random()*.18+.04,p:Math.random()*6});}
-function draw(t){x.clearRect(0,0,W,H);
-for(var i=0;i<st.length;i++){var s=st[i];if(!calm){s.y-=s.v;if(s.y<0)s.y=H;}
-x.globalAlpha=.35+.55*Math.abs(Math.sin(t/900+s.p));x.fillStyle=i%7?'#fff':'#f2c265';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();
-if(m){var dx=s.x-m.x,dy=s.y-m.y,q=Math.sqrt(dx*dx+dy*dy);if(q<130){x.globalAlpha=(1-q/130)*.5;x.strokeStyle='#f2c265';x.beginPath();x.moveTo(s.x,s.y);x.lineTo(m.x,m.y);x.stroke();}}}
-if(!sh&&!calm&&Math.random()<.006)sh={x:Math.random()*W,y:Math.random()*H*.4,l:1};
-if(sh){x.globalAlpha=sh.l;x.strokeStyle='#fff';x.lineWidth=1.5;x.beginPath();x.moveTo(sh.x,sh.y);x.lineTo(sh.x-70,sh.y-30);x.stroke();x.lineWidth=1;sh.x+=9;sh.y+=4;sh.l-=.02;if(sh.l<=0)sh=null;}
-x.globalAlpha=1;if(!calm)requestAnimationFrame(draw);}
-size();addEventListener('resize',function(){size();if(calm)draw(0)});draw(0);
-addEventListener('pointermove',function(e){m={x:e.clientX,y:e.clientY}});addEventListener('pointerup',function(e){if(e.pointerType!=='mouse')m=null});
-document.querySelectorAll('.card').forEach(function(k){k.addEventListener('pointermove',function(e){var r=k.getBoundingClientRect();k.style.setProperty('--x',e.clientX-r.left+'px');k.style.setProperty('--y',e.clientY-r.top+'px')})});
-var words=['Telegram botlar yarataman','Mini App yarataman','Web saytlar yarataman'],el=document.querySelector('.typed'),w=0,n=0,dir=1;
-if(calm)el.textContent=words[0];else(function type(){n+=dir;el.textContent=words[w].slice(0,n);var d=dir>0?70:35;
-if(n===words[w].length){dir=-1;d=1600}else if(n===0){dir=1;w=(w+1)%words.length}setTimeout(type,d)})();
-var els=document.querySelectorAll('h2,.card,.skills,.stats');
-if(!calm&&'IntersectionObserver'in window){var io=new IntersectionObserver(function(a){a.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.08});
-els.forEach(function(e){e.classList.add('rv');io.observe(e)});}
-if(!calm)document.querySelectorAll('.stats b').forEach(function(b){var to=+b.dataset.n,suf=b.dataset.s||'',t0=null;
-requestAnimationFrame(function step(t){t0=t0||t;var k=Math.min((t-t0)/1600,1);b.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('ru-RU')+suf;if(k<1)requestAnimationFrame(step)})});
-})();
-</script>
+<footer><div class="wrap">© 2026 mexroj.uz</div></footer>
 </body>
 </html>
