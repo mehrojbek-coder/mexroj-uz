@@ -12,6 +12,19 @@
 <meta name="theme-color" content="#f7f5ef">
 <link rel="canonical" href="https://mexroj.uz">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23191b19'/%3E%3Cpath d='M9 29V11h4l7 10 7-10h4v18h-5V19l-6 8-6-8v10z' fill='%23ff6444'/%3E%3C/svg%3E">
+<script>
+(function(){
+  try{
+    var url=new URL(window.location.href), changed=false;
+    Array.from(url.searchParams.keys()).forEach(function(key){
+      if(/^utm_/i.test(key)){url.searchParams.delete(key);changed=true;}
+    });
+    if(changed||window.location.href.endsWith('#')){
+      history.replaceState(history.state,'',url.pathname+url.search+url.hash);
+    }
+  }catch(_){}
+})();
+</script>
 <style>
 :root{--paper:#f7f5ef;--ink:#1b1e1b;--muted:#5e625b;--border:#dcded5;--card:#eeeee6;--accent:#e54b2e;--accent-light:#ff684b;--night:#1c211e;--night2:#252b27;--white:#fffdf6;--width:1240px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none;color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{font:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:5px}img{max-width:100%;display:block}h1,h2,h3,p{margin:0}::selection{background:#ffb29f;color:#1b1e1b}.page{width:min(var(--width),100% - 112px);margin-inline:auto}.skip{position:fixed;top:-100px;left:16px;z-index:20;background:var(--ink);color:white;padding:12px;border-radius:6px}.skip:focus{top:10px}
@@ -31,7 +44,7 @@
 <a class="skip" href="#main">Asosiy mazmunga o‘tish</a>
 <header class="topbar">
   <nav class="page nav" aria-label="Asosiy navigatsiya">
-    <a href="#" class="brand" aria-label="mexroj.uz, bosh sahifa"><span class="brandmark" aria-hidden="true"><span>M</span></span><span>mexroj<em>.</em>uz</span></a>
+    <a href="/" data-home class="brand" aria-label="mexroj.uz, bosh sahifa"><span class="brandmark" aria-hidden="true"><span>M</span></span><span>mexroj<em>.</em>uz</span></a>
     <div id="navlinks" class="navlinks"><a href="#loyihalar">Loyihalar</a><a href="#stack">Texnologiyalar</a><a href="#aloqa">Aloqa</a></div>
     <a href="https://t.me/Mexxroj" class="nav-action">Bog‘lanish <span class="arrow" aria-hidden="true">↗</span></a>
     <button type="button" class="nav-toggle" aria-label="Menyuni ochish" aria-controls="navlinks" aria-expanded="false">Menyu <span aria-hidden="true">☰</span></button>
@@ -122,7 +135,7 @@
     <div><h2 id="contact-title">Birga loyiha qilamizmi?</h2><p>Telegram bot, Mini App yoki web xizmat haqida gaplashamiz.</p></div>
     <div class="buttons"><a class="btn primary" href="https://t.me/Mexxroj">@Mexxroj <span class="arrow" aria-hidden="true">↗</span></a><a class="btn" href="https://github.com/mehrojbek-coder">GitHub <span class="arrow" aria-hidden="true">↗</span></a></div>
   </section>
-  <footer class="footer"><span>© 2026 mexroj.uz</span><a href="#main">Yuqoriga ↑</a></footer>
+  <footer class="footer"><span>© 2026 mexroj.uz</span><a href="/" data-home>Yuqoriga ↑</a></footer>
 </main>
 <script>
 (function(){
@@ -132,6 +145,16 @@
   menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setOpen(false);});});
   document.addEventListener('keydown',function(e){if(e.key==='Escape' && toggle.getAttribute('aria-expanded')==='true'){setOpen(false);toggle.focus();}});
   document.addEventListener('pointerdown',function(e){if(toggle.getAttribute('aria-expanded')==='true'&&!menu.contains(e.target)&&!toggle.contains(e.target))setOpen(false);});
+  document.querySelectorAll('[data-home]').forEach(function(link){
+    link.addEventListener('click',function(e){
+      if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+      e.preventDefault();
+      try{history.replaceState(history.state,'',location.pathname+location.search);}
+      catch(_){location.href=link.href;return;}
+      setOpen(false);
+      window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    });
+  });
   var mq=window.matchMedia('(min-width:571px)');
   function sync(){if(mq.matches)setOpen(false);}
   if(mq.addEventListener)mq.addEventListener('change',sync);else if(mq.addListener)mq.addListener(sync);
