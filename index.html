@@ -11,6 +11,11 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b0d17">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0d17'/%3E%3Cpath d='M12 44l-3-24 13 10 10-16 10 16 13-10-3 24z' fill='%23f2c265'/%3E%3C/svg%3E">
+<script>
+(function(){var u=navigator.userAgent,q=(location.search.match(/[?&]ko=(ios|android|desktop)/)||[])[1];
+var p=q||(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(u)?'android':'desktop');
+document.documentElement.className=p;})();
+</script>
 <style>
 :root{--bg:#0b0d17;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);--text:#f3f1ea;--mute:#9b9db4;--gold:#f2c265}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -39,6 +44,52 @@ h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute
 a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 footer{text-align:center;color:var(--mute);font-size:13px;margin-top:56px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* iOS: katta sarlavha, guruhlangan ro'yxat */
+.ios body{background:#000;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+.ios main{padding:calc(32px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+.ios header{text-align:left}
+.ios .crown{margin:0 0 16px;width:72px;height:72px;border-radius:17px;background:linear-gradient(180deg,#2c2c2e,#1c1c1e);border:0;box-shadow:none}
+.ios h1{font-size:34px;letter-spacing:.01em}
+.ios .lead{margin:10px 0 0;color:#8e8e93}
+.ios .cta{display:grid;grid-template-columns:1fr;gap:10px}
+.ios .btn{border:0;border-radius:14px;padding:15px;text-align:center;background:#1c1c1e;color:var(--gold)}
+.ios .btn.main{background:var(--gold);color:#1a1407}
+.ios .btn:active{opacity:.6;transform:none}
+.ios h2{font-size:13px;font-weight:400;letter-spacing:.02em;margin:34px 16px 8px;color:#8e8e93}
+.ios .card{background:#1c1c1e;border:0;border-radius:14px;padding:16px 16px 0}
+.ios .card h3{font-size:17px}
+.ios .card p{font-size:15px;color:#8e8e93}
+.ios .links{display:block;margin:12px 0 0}
+.ios .links a{display:flex;justify-content:space-between;background:none;border-radius:0;border-top:.5px solid #38383a;padding:12px 0;font-size:17px;color:#fff}
+.ios .links a::after{content:"\203A";color:#636366}
+.ios .skills span{background:#1c1c1e;border:0;border-radius:10px}
+/* Android: Material uslubi */
+.android body{background:#15130f;font-family:Roboto,system-ui,sans-serif}
+.android main{padding:24px 16px 110px}
+.android header{text-align:left;background:#3b2f14;border-radius:28px;padding:24px}
+.android .crown{margin:0 0 16px;width:64px;height:64px;border-radius:50%;background:#f2c265;border:0;box-shadow:none}
+.android .crown path,.android .crown rect{fill:#2a1f05}
+.android h1{font-size:36px;font-weight:500;letter-spacing:0}
+.android .lead{margin:10px 0 0;color:#d8ceb8}
+.android .btn{border-radius:100px;font-weight:500;border-color:#998f7a;color:var(--gold)}
+.android .btn.main{color:#2a1f05;position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:5;border-radius:18px;padding:17px 22px;box-shadow:0 6px 18px rgba(0,0,0,.55)}
+.android .btn:active{transform:scale(.97)}
+.android h2{font-size:14px;font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--gold);margin:32px 8px 12px}
+.android .card{background:#221f18;border:0;border-radius:16px}
+.android .links a{border-radius:8px;background:none;border:1px solid #4d4638;color:#ece2cc;font-weight:500}
+.android .skills span{border-radius:8px;border-color:#4d4638}
+/* Kompyuter: chapda profil, o'ngda loyihalar */
+@media (min-width:900px){
+.desktop main{max-width:1100px;display:grid;grid-template-columns:380px 1fr;column-gap:64px;align-content:start;padding:72px 40px}
+.desktop header{grid-column:1;grid-row:1/span 8;position:sticky;top:72px;align-self:start;text-align:left}
+.desktop .crown,.desktop .lead{margin-left:0}
+.desktop .cta{justify-content:flex-start}
+.desktop main>h2,.desktop main>.card,.desktop main>.skills,.desktop main>footer{grid-column:2}
+.desktop main>h2:first-of-type{margin-top:0}
+.desktop .card:hover{border-color:rgba(242,194,101,.45)}
+.desktop footer{text-align:left}
+}
 </style>
 </head>
 <body>
