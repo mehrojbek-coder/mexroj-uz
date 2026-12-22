@@ -54,6 +54,61 @@ footer{border-top:1px solid var(--line);padding:24px 0 calc(32px + env(safe-area
 }
 .ios .btn{border-radius:12px;padding:13px 20px}.ios .project{border-radius:16px}
 .android .btn{border-radius:24px}.android .project{border-radius:16px}
+
+/* 2-bosqich */
+.wrap{max-width:1120px}
+body{background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:56px 56px}
+body::before{content:"";position:absolute;left:50%;top:-260px;width:min(900px,100%);height:640px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(122,162,247,.22),transparent);pointer-events:none;z-index:-1}
+body{position:relative;isolation:isolate}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:88px 0 56px}
+.hero>*,.case>*{min-width:0}
+header{padding:0}
+h1{font-size:clamp(44px,7vw,72px);background:linear-gradient(180deg,#fff 40%,#8fa6d8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.status{display:inline-flex;align-items:center;gap:8px;font:12px var(--mono);border:1px solid var(--line);border-radius:99px;padding:5px 12px;background:var(--panel);margin-bottom:22px;color:var(--mute)}
+.status b{width:7px;height:7px;border-radius:50%;background:#5fd38d;box-shadow:0 0 10px #5fd38d}
+.role{display:block}
+.window{background:#11141a;border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(122,162,247,.08);overflow:hidden}
+.bar{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line);font:12px var(--mono);color:var(--mute)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#333a46}
+.bar span{margin-left:8px}
+pre{font:13px/1.85 var(--mono);padding:18px;overflow-x:auto;color:#c6ccd8}
+.k{color:#bb9af7}.s{color:#9ece6a}.f{color:#7aa2f7}.c{color:#5c6577}.n{color:#ff9e64}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:64px}
+.metrics div{padding:22px}.metrics div+div{border-left:1px solid var(--line)}
+.metrics b{display:block;font-size:30px;letter-spacing:-.02em;white-space:nowrap}
+.metrics span{font-size:13px;color:var(--mute)}
+h2{font:700 30px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);letter-spacing:-.02em}
+h2 small{display:block;font:12px var(--mono);color:var(--acc);margin-bottom:6px;letter-spacing:0}
+.project{background:linear-gradient(160deg,#171b22,#11141a 60%);border-radius:18px;transition:border-color .2s,transform .2s}
+.project:hover{border-color:#3d4a66;transform:translateY(-3px)}
+.case{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.chat{background:#0e1621;border:1px solid #243246;border-radius:18px;padding:14px;font-size:13px;line-height:1.5}
+.chat .head{display:flex;gap:10px;align-items:center;padding-bottom:12px;border-bottom:1px solid #1d2a3c;margin-bottom:12px}
+.ava{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#7aa2f7,#bb9af7);display:grid;place-items:center;font-weight:700;color:#0e1013}
+.chat .head small{display:block;color:#6d7f96}
+.msg{background:#182533;border-radius:12px 12px 12px 4px;padding:9px 12px;margin-bottom:8px;max-width:88%}
+.msg.me{background:#2b5278;margin-left:auto;border-radius:12px 12px 4px 12px}
+.key{background:#1c2b3d;border-radius:8px;text-align:center;padding:8px;color:#8fc1ff;font-weight:600}
+.note{font:11px var(--mono);color:var(--mute);text-align:center;margin-top:10px}
+.quiz{max-width:300px;width:100%;margin:0 auto;background:#191316;border:1px solid #3a2a2e;border-radius:30px;padding:22px 16px;font-size:13px}
+.prog{height:5px;border-radius:9px;background:#33262a;margin:6px 0 16px}.prog i{display:block;width:40%;height:100%;border-radius:9px;background:#e0a458}
+.quiz p{font-size:16px;font-weight:650;margin-bottom:14px;line-height:1.4}
+.opt{border:1px solid #3a2a2e;border-radius:12px;padding:10px 13px;margin-top:8px}
+.opt.on{border-color:#e0a458;background:rgba(224,164,88,.12)}
+.arch{display:flex;align-items:stretch;gap:10px;margin-top:8px}
+.node{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;font:600 14px var(--mono);text-align:center;display:flex;flex-direction:column;justify-content:center}
+.node small{display:block;font-weight:400;font-size:11px;color:var(--mute);margin-top:4px}
+.arrow{align-self:center;color:var(--acc);font-family:var(--mono)}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.bento div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.bento h4{font:12px var(--mono);color:var(--acc);margin-bottom:10px}
+.bento li{list-style:none;font-size:15px}
+.contact{text-align:center;padding:80px 0}.contact p{margin:12px auto 24px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}.rv.on{opacity:1;transform:none}
+@media (max-width:900px){.hero,.case{grid-template-columns:1fr}.hero{padding:48px 0 40px;gap:32px}.bento{grid-template-columns:1fr 1fr}
+ .arch{flex-direction:column}.arrow{transform:rotate(90deg)}}
+@media (max-width:640px){.metrics{grid-template-columns:1fr 1fr;margin-bottom:40px}.metrics div{padding:16px}.metrics div:nth-child(3){border-left:0}.metrics div:nth-child(n+3){border-top:1px solid var(--line)}.metrics b{font-size:24px}pre{font-size:11.5px;padding:14px}h2{font-size:25px}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 </style>
 <script>
 (function(){var u=navigator.userAgent,q=(location.search.match(/[?&]ko=(ios|android|desktop)/)||[])[1];
@@ -66,7 +121,9 @@ document.documentElement.className=q||(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.
   <div class="menu"><a href="#loyihalar">Loyihalar</a><a href="#stack">Texnologiyalar</a><a href="#aloqa">Aloqa</a></div>
 </div></nav>
 <main class="wrap">
+<div class="hero">
 <header>
+  <div class="status"><b></b>Loyihalar uchun ochiq</div>
   <div class="role">Backend dasturchi</div>
   <h1>Mehrojbek</h1>
   <p>Telegram botlar, Mini App va web xizmatlar yarataman: arxitekturadan serverga joylash va qo'llab-quvvatlashgacha.</p>
@@ -75,10 +132,31 @@ document.documentElement.className=q||(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.
     <a class="btn" href="#loyihalar">Loyihalarni ko'rish</a>
   </div>
 </header>
+<div class="window" aria-hidden="true">
+  <div class="bar"><i></i><i></i><i></i><span>mehrojbek.py</span></div>
+<pre><span class="k">class</span> <span class="f">Developer</span>:
+    name  = <span class="s">"Mehrojbek"</span>
+    focus = [<span class="s">"Telegram bots"</span>, <span class="s">"Mini App"</span>,
+             <span class="s">"Web"</span>]
+    stack = [<span class="s">"Python"</span>, <span class="s">"TypeScript"</span>,
+             <span class="s">"PostgreSQL"</span>, <span class="s">"Redis"</span>]
+
+    <span class="k">async def</span> <span class="f">build</span>(self, idea):
+        app = <span class="k">await</span> self.<span class="f">design</span>(idea)
+        <span class="k">await</span> app.<span class="f">deploy</span>(docker=<span class="n">True</span>)
+        <span class="k">return</span> app  <span class="c"># va qo'llab-quvvatlash</span></pre>
+</div>
+</div>
+<div class="metrics">
+  <div><b>70 000+</b><span>Almex foydalanuvchilari</span></div>
+  <div><b>2</b><span>ishlab turgan Mafia bot</span></div>
+  <div><b>24/7</b><span>serverda ishlaydi</span></div>
+  <div><b>Full cycle</b><span>g'oyadan deploygacha</span></div>
+</div>
 
 <section id="loyihalar">
-  <h2>Loyihalar</h2>
-  <article class="project">
+  <h2><small>// ishlar</small>Loyihalar</h2>
+  <article class="project case"><div>
     <div class="top"><h3>Almex Mafia</h3><span class="kind">Telegram o'yin platformasi</span></div>
     <p>Telegram guruhlarida o'ynaladigan ko'p o'yinchili Mafia o'yini.</p>
     <ul class="facts">
@@ -88,8 +166,16 @@ document.documentElement.className=q||(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.
     </ul>
     <div class="tags"><span>Python</span><span>aiogram</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span><span>Caddy</span></div>
     <div class="links"><a href="https://t.me/AlmexBlackBot">Almex Black</a><a href="https://t.me/AlmexMafiaBot">Almex Mafia</a><a href="https://t.me/almexnews">Yangiliklar</a><a href="https://almexuz.com">almexuz.com</a></div>
-  </article>
-  <article class="project">
+  </div>
+<div aria-hidden="true"><div class="chat">
+  <div class="head"><div class="ava">A</div><div><b>Almex Mafia</b><small>bot</small></div></div>
+  <div class="msg">🌃 Tun tushdi. Shahar uxlamoqda...</div>
+  <div class="msg">🕵️ Komissar tekshiruvga chiqdi.</div>
+  <div class="msg">☀️ Tong otdi. Muhokama boshlandi!</div>
+  <div class="msg me">Menimcha, 3-o'yinchi shubhali 🤔</div>
+  <div class="key">🗳 Ovoz berish</div>
+</div><div class="note">o'yin jarayonidan namuna</div></div></article>
+  <article class="project case"><div>
     <div class="top"><h3>Dasturxon</h3><span class="kind">Web ilova</span></div>
     <p>Yangi yil do'stlik sinovi: foydalanuvchi savollarga javob beradi, do'stlari uni qanchalik bilishini tekshiradi.</p>
     <ul class="facts">
@@ -98,25 +184,41 @@ document.documentElement.className=q||(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.
     </ul>
     <div class="tags"><span>TypeScript</span><span>Bun</span><span>SQLite</span><span>Docker</span></div>
     <div class="links"><a href="https://almexuz.com/dasturxon">Ochish</a></div>
-  </article>
+  </div>
+<div aria-hidden="true"><div class="quiz">
+  <div>Savol 4 / 10</div><div class="prog"><i></i></div>
+  <p>Do'stingiz bo'sh vaqtida nima qiladi?</p>
+  <div class="opt">Kino ko'radi</div><div class="opt on">Kod yozadi</div><div class="opt">Uxlaydi</div><div class="opt">Futbol o'ynaydi</div>
+</div><div class="note">interfeys namunasi</div></div></article>
+</section>
+
+<section>
+  <h2><small>// arxitektura</small>Almex qanday ishlaydi</h2>
+  <div class="arch" style="margin-top:28px">
+    <div class="node">Telegram<small>webhook</small></div><span class="arrow">→</span>
+    <div class="node">Caddy<small>HTTPS, proxy</small></div><span class="arrow">→</span>
+    <div class="node">aiogram<small>2 ta bot konteyneri</small></div><span class="arrow">→</span>
+    <div class="node">Redis<small>holat</small></div><span class="arrow">+</span>
+    <div class="node">PostgreSQL<small>ma'lumotlar</small></div>
+  </div>
 </section>
 
 <section id="stack">
-  <h2>Texnologiyalar</h2>
-  <dl>
-    <dt>Tillar</dt><dd>Python, TypeScript, C++, Java</dd>
-    <dt>Backend</dt><dd>aiogram, FastAPI, Telegram Bot API, Mini App</dd>
-    <dt>Ma'lumotlar bazasi</dt><dd>PostgreSQL, Redis, SQLite</dd>
-    <dt>Infratuzilma</dt><dd>Docker, Caddy, DigitalOcean, Railway</dd>
-  </dl>
+  <h2><small>// stack</small>Texnologiyalar</h2>
+  <div class="bento"><div><h4>Tillar</h4><ul><li>Python</li><li>TypeScript</li><li>C++</li><li>Java</li></ul></div><div><h4>Backend</h4><ul><li>aiogram</li><li>FastAPI</li><li>Telegram Bot API</li><li>Mini App</li></ul></div><div><h4>Ma'lumotlar</h4><ul><li>PostgreSQL</li><li>Redis</li><li>SQLite</li></ul></div><div><h4>Infratuzilma</h4><ul><li>Docker</li><li>Caddy</li><li>DigitalOcean</li><li>Railway</li></ul></div></div>
 </section>
 
 <section id="aloqa" class="contact">
-  <h2>Aloqa</h2>
+  <h2>Loyihangiz bormi?</h2>
   <p>Bot yoki web loyiha kerakmi? Telegram orqali yozing.</p>
   <a class="btn main" href="https://t.me/Mexxroj">@Mexxroj</a>
 </section>
 </main>
 <footer><div class="wrap">© 2026 mexroj.uz</div></footer>
+<script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){
+var io=new IntersectionObserver(function(a){a.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.05});
+document.querySelectorAll('section,.metrics').forEach(function(e){e.classList.add('rv');io.observe(e)})}
+</script>
 </body>
 </html>
