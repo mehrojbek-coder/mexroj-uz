@@ -91,6 +91,40 @@ body{background:radial-gradient(ellipse at 78% 5%,#26282b 0,transparent 30%),#10
 @media(max-width:570px){.editorial-hero{padding-top:30px;gap:22px}.editorial-hero .intro{font-size:10px;margin-bottom:15px}.editorial-hero .full-name{font-size:clamp(39px,10.4vw,56px)!important}.editorial-hero .role{font-size:24px;margin-top:16px}.hero p{font-size:15px}.identity-line{gap:4px 9px;font-size:11px;margin-top:14px}.identity-line span+span:before{margin-right:9px}.index-head{padding:14px}.index-link{grid-template-columns:34px 1fr 18px;padding:12px 14px;gap:11px}.index-symbol{width:34px;height:34px;font-size:16px}.index-link strong{font-size:14px}.index-link small{font-size:11px}.project-metrics strong{font-size:27px}.about-copy{padding:20px}.portfolio-section,#loyihalar{padding-top:28px}.portfolio-section{padding-bottom:28px}.service{min-height:0;padding:19px}.project .project-info{padding:20px}.contact{padding:25px 20px}}
 
 .mini-project .mini-metrics{grid-template-columns:1fr;margin:0 0 19px}.mini-project .mini-metrics strong{font-size:27px}.mini-project .project-links{margin-top:14px}.mini-project .project-links a{font-size:13px}
+
+/* Unified project catalog */
+.index-symbol img{object-fit:cover;border-radius:50%;width:100%;height:100%}
+.project-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.catalog-card{display:flex;flex-direction:column;align-items:stretch;gap:16px;min-width:0;padding:26px;border:1px solid #383a3d;background:linear-gradient(145deg,#1d1f21,#191b1d);border-radius:8px;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;scroll-margin-top:24px}
+.catalog-card:hover{transform:translateY(-3px);border-color:#656769;box-shadow:0 12px 34px #0003}
+.catalog-card:target{border-color:var(--accent)}
+.catalog-head{display:flex;gap:15px;align-items:center;min-width:0}
+.catalog-head>div{min-width:0}
+.catalog-head h3{font-size:24px;font-weight:740;line-height:1.15;letter-spacing:-.035em;overflow-wrap:anywhere}
+.catalog-kind{display:block;color:#a7a9ac;font-size:12px;margin-top:5px}
+.catalog-logo{height:60px;width:60px;flex:0 0 60px;overflow:hidden;display:grid;place-items:center;border:1px solid #46494b;border-radius:9px;background:#27292c}
+.catalog-logo img{display:block;width:54px;height:54px;object-fit:cover;border-radius:50%}
+.catalog-logo.monogram{font-size:25px;font-weight:750;letter-spacing:-.04em;color:#e2e0dc}
+.dasturxon-mark{background:#232a3f;color:#d9c58c!important;border-color:#48516b}
+.road-mark{background:#302b25;color:#e0ba84!important;border-color:#51473d}
+.catalog-card>p{color:#b6b7b9;font-size:15px;line-height:1.6;min-height:48px}
+.catalog-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-height:62px;border-block:1px solid #333538;padding:13px 0}
+.catalog-metrics>div{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.catalog-metrics>div+div{border-left:1px solid #3a3c3f;padding-left:14px}
+.catalog-metrics strong{color:#ecede9;font-size:clamp(24px,2.2vw,32px);font-weight:720;letter-spacing:-.045em;line-height:1.1;white-space:nowrap}
+.catalog-metrics span{color:#a7a9ab;font-size:12px;line-height:1.4}
+.catalog-metrics .catalog-status{font-size:15px;letter-spacing:-.01em;white-space:normal;display:flex;gap:7px;align-items:center;color:#e0ba84;line-height:1.2}
+.catalog-status i{width:7px;height:7px;border-radius:50%;background:#d9a96c;flex:none}
+.catalog-card .tags{margin:0;min-height:32px;align-content:flex-start}
+.catalog-card .case-detail{margin:0;margin-top:auto;padding:10px 12px}
+.catalog-card .case-detail p{font-size:13px;color:#afb2b4}
+.catalog-shot{display:block;width:100%;max-width:330px;height:auto;border-radius:6px;margin-top:12px;border:1px solid #48494b}
+.catalog-card .project-links{margin-top:0;gap:8px 17px;min-height:39px}
+.catalog-muted{color:#888b8e;font-size:12px;align-self:center}
+@media(min-width:1150px){.project-catalog{grid-template-columns:repeat(3,minmax(0,1fr))}.catalog-card{padding:22px;gap:14px}.catalog-head h3{font-size:21px}.catalog-logo{width:56px;height:56px;flex-basis:56px}.catalog-logo img{width:50px;height:50px}}
+@media(max-width:760px){.project-catalog{grid-template-columns:1fr}.catalog-card{padding:20px;gap:14px}.catalog-head h3{font-size:22px}.catalog-card>p{min-height:0}.catalog-metrics strong{font-size:28px}}
+@media(max-width:400px){.catalog-logo{width:51px;height:51px;flex-basis:51px}.catalog-logo img{height:46px;width:46px}.catalog-head{gap:11px}.catalog-head h3{font-size:20px}.catalog-metrics strong{font-size:25px}.catalog-card{padding:18px}.catalog-card .project-links{gap:7px 14px}}
+
 </style>
 <noscript><style>@media(max-width:900px){.nav-toggle{display:none}.navlinks{display:flex;position:static;flex-direction:row;flex-wrap:wrap;padding:0;border:0;gap:4px}.navlinks a{font-size:12px;padding:6px}.nav{flex-wrap:wrap;padding-block:10px;gap:5px}}</style></noscript>
 </head>
@@ -122,53 +156,54 @@ body{background:radial-gradient(ellipse at 78% 5%,#26282b 0,transparent 30%),#10
       <div class="index-head"><h2>Loyihalar</h2><span>2026</span></div>
       <a class="index-link" href="#almex-project"><span class="index-symbol"><img src="almex.png" width="36" height="36" alt=""></span><span><strong>Almex Mafia</strong><small>Telegram o‘yin platformasi</small></span><span class="index-arrow" aria-hidden="true">↗</span></a>
       <a class="index-link" href="#dasturxon-project"><span class="index-symbol ds">D</span><span><strong>Dasturxon</strong><small>Do‘stlik testi · Mini App</small></span><span class="index-arrow" aria-hidden="true">↗</span></a>
-      <a class="index-link" href="#market-project"><span class="index-symbol">M</span><span><strong>Ittifoq Market Bot</strong><small>Telegram market</small></span><span class="index-arrow" aria-hidden="true">↗</span></a>
-      <a class="index-link" href="#userchi-project"><span class="index-symbol">S</span><span><strong>Sredni</strong><small>Shaxsiy yordamchi bot</small></span><span class="index-arrow" aria-hidden="true">↗</span></a>
+      <a class="index-link" href="#market-project"><span class="index-symbol"><img src="ittifoq-logo.png" alt="" width="42" height="42"></span><span><strong>Ittifoq Market Bot</strong><small>Telegram market</small></span><span class="index-arrow" aria-hidden="true">↗</span></a>
+      <a class="index-link" href="#userchi-project"><span class="index-symbol"><img src="sredni-logo.png" alt="" width="42" height="42"></span><span><strong>Sredni</strong><small>Shaxsiy yordamchi bot</small></span><span class="index-arrow" aria-hidden="true">↗</span></a>
       <a class="index-link" href="#yol-project"><span class="index-symbol">Y</span><span><strong>Yo‘l-yo‘lakay</strong><small>Ishlab chiqilmoqda</small></span><span class="index-arrow" aria-hidden="true">↗</span></a>
     </aside>
   </section>
   <section id="loyihalar" aria-labelledby="projects-title">
     <div class="section-head"><h2 id="projects-title">Loyihalar</h2><p>Ko‘rsatkichlar: 2026-yil dekabr holati.</p></div>
-    <div class="projects">
-      <article id="almex-project" class="project">
-        <div class="project-info">
-          <div class="project-type">Telegram o‘yin platformasi</div>
-          <h3>Almex Mafia</h3>
-          <p>Telegram uchun ko‘p o‘yinchili Mafia ekotizimi. Ikki bot, yagona hamyon va PRO obuna.</p><details class="case-detail"><summary>Texnik yechim</summary><p>Parallel o‘yin holatlari, asinxron yangilanishlar, rollar, ovoz berish va monetizatsiya mexanizmlari.</p></details>
-          <div class="project-metrics"><div><strong data-count="98000">98 000+</strong><span>Mafia · oyiga</span></div><div><strong data-count="88000">88 000+</strong><span>Black · oyiga</span></div></div>
-          <div class="tags" aria-label="Texnologiyalar"><span>Python</span><span>aiogram</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span><span>Caddy</span></div>
-          <div class="project-links"><a href="https://t.me/AlmexMafiaBot">Almex Mafia <span class="arrow" aria-hidden="true">↗</span></a><a href="https://t.me/AlmexBlackBot">Almex Black <span class="arrow" aria-hidden="true">↗</span></a><a href="https://t.me/almexnews">Yangiliklar <span class="arrow" aria-hidden="true">↗</span></a><a href="https://almexuz.com">Sayt <span class="arrow" aria-hidden="true">↗</span></a></div>
-        </div>
-        <div class="visual mafia" aria-label="Mafia botidagi o‘yin jarayoni namunasi">
-          <div class="bot-mock" aria-hidden="true">
-            <div class="bot-head"><img src="almex.png" alt="" width="40" height="40"><div><b>Almex Mafia</b><small>Telegram bot</small></div></div>
-            <div class="bot-body">
-              <div class="msg">🌃 Tun tushdi. Shahar uxlamoqda...</div>
-              <div class="msg">🕵️ Komissar tekshiruvga chiqdi.</div>
-              <div class="msg">☀️ Tong otdi. Muhokama boshlandi!</div>
-              <div class="msg you">Menimcha, 3-o‘yinchi shubhali 🤔</div>
-              <div class="vote">🗳 Ovoz berish</div>
-            </div>
-          </div>
-          <span class="visual-caption">O‘yin jarayoni namunasi</span>
-        </div>
+    <div class="project-catalog">
+      <article id="almex-project" class="catalog-card">
+        <header class="catalog-head"><span class="catalog-logo"><img src="almex.png" width="54" height="54" alt="Almex logosi"></span><div><h3>Almex Mafia</h3><span class="catalog-kind">Telegram o‘yin platformasi</span></div></header>
+        <p>Ko‘p o‘yinchili Mafia ekotizimi. Ikki bot, yagona hamyon va PRO obuna.</p>
+        <div class="catalog-metrics"><div><strong data-count="98000">98 000+</strong><span>Mafia · oyiga</span></div><div><strong data-count="88000">88 000+</strong><span>Black · oyiga</span></div></div>
+        <div class="tags" aria-label="Texnologiyalar"><span>Python</span><span>aiogram</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span></div>
+        <details class="case-detail"><summary>Texnik tafsilotlar</summary><p>Asinxron o‘yin holatlari, rollar, ovoz berish va monetizatsiya. FastAPI, Caddy va Docker infratuzilmasi.</p></details>
+        <div class="project-links"><a href="https://t.me/AlmexMafiaBot">Mafia ↗</a><a href="https://t.me/AlmexBlackBot">Black ↗</a><a href="https://almexuz.com">Sayt ↗</a><a href="https://t.me/almexnews">Yangiliklar ↗</a></div>
       </article>
-      <article id="dasturxon-project" class="project">
-        <div class="project-info">
-          <div class="project-type">Web ilova · Mini App</div>
-          <h3>Dasturxon</h3>
-          <p>Do‘stlik testi orqali do‘stlarni birlashtiradigan yangi yil Mini App’i. Tilaklar, layklar, reyting va ulashish.</p><details class="case-detail"><summary>Mahsulot yondashuvi</summary><p>Telegram ichidagi web tajriba, natijalarni saqlash, foydalanuvchi ulashuvlari va cheklangan server resurslaridan samarali foydalanish.</p></details>
-          <div class="project-metrics"><div><strong data-count="96000">96 000+</strong><span>Foydalanuvchi</span></div><div><strong data-count="133000">133 000+</strong><span>Test urinishlari</span></div></div><ul class="facts"><li>41 000+ dasturxon</li><li>74 000+ o‘yinchi</li><li>60 000+ tilak</li></ul>
-          <div class="tags" aria-label="Texnologiyalar"><span>TypeScript</span><span>Bun</span><span>SQLite</span><span>Docker</span></div>
-          <div class="project-links"><a href="https://almexuz.com/dasturxon">Dasturxonni ochish <span class="arrow" aria-hidden="true">↗</span></a></div>
-        </div>
-        <div class="visual dasturxon"><img class="dasturxon-shot" src="dasturxon.png" width="375" height="230" alt="Dasturxon statistikasi: 41 029 dasturxon, 74 361 o‘yinchi, 60 400 tilak" loading="lazy" decoding="async"><span class="visual-caption">2026-yil dekabr · ilovadan skrinshot</span></div>
+      <article id="dasturxon-project" class="catalog-card">
+        <header class="catalog-head"><span class="catalog-logo monogram dasturxon-mark" aria-hidden="true">D</span><div><h3>Dasturxon</h3><span class="catalog-kind">Web ilova · Mini App</span></div></header>
+        <p>Yangi yil do‘stlik testi. Tilaklar, layklar, reyting va natijalarni ulashish.</p>
+        <div class="catalog-metrics"><div><strong data-count="96000">96 000+</strong><span>Foydalanuvchi</span></div><div><strong data-count="133000">133 000+</strong><span>Test urinishlari</span></div></div>
+        <div class="tags" aria-label="Texnologiyalar"><span>TypeScript</span><span>Bun</span><span>SQLite</span><span>Docker</span></div>
+        <details class="case-detail"><summary>Tafsilotlar va skrinshot</summary><p>41 000+ dasturxon · 74 000+ o‘yinchi · 60 000+ tilak. Telegram ichidagi web tajriba va cheklangan server resurslaridan foydalanish.</p><img class="catalog-shot" src="dasturxon.png" width="375" height="230" alt="Dasturxon ilovasi statistikasi" loading="lazy"></details>
+        <div class="project-links"><a href="https://almexuz.com/dasturxon">Ilovani ochish ↗</a></div>
       </article>
-    </div>
-    <div class="extra-projects">
-      <article id="market-project" class="mini-project"><div class="project-type">Telegram market</div><h3>Ittifoq Market Bot</h3><p>Telegram orqali xaridlar va guruhlarni boshqarish jarayonlarini avtomatlashtiruvchi bot.</p><div class="project-metrics mini-metrics"><div><strong>3 876</strong><span>Oylik foydalanuvchi</span></div></div><div class="tags"><span>Avtomatlashtirish</span><span>Guruh boshqaruvi</span></div><div class="project-links"><a href="https://t.me/TezMarketApp">@TezMarketApp <span class="arrow" aria-hidden="true">↗</span></a></div></article>
-      <article id="userchi-project" class="mini-project"><div class="project-type">Shaxsiy yordamchi bot</div><h3>Sredni</h3><p>Telegram profillari, foydalanuvchi ma’lumotlari va yordamchi boshqaruv funksiyalari.</p><div class="project-metrics mini-metrics"><div><strong>1 201</strong><span>Oylik foydalanuvchi</span></div></div><div class="tags"><span>Telegram</span><span>Telethon</span></div><div class="project-links"><a href="https://t.me/orgenapp">@orgenapp <span class="arrow" aria-hidden="true">↗</span></a></div></article>
-      <article id="yol-project" class="mini-project"><div class="project-type">Rivojlantirilayotgan loyiha</div><h3>Yo‘l-yo‘lakay</h3><p>Shaharlararo safarlar uchun haydovchi va yo‘lovchilarni bog‘laydigan platforma. Telegram bot, Mini App, posilka jo‘natish va boshqaruv paneli.</p><div class="tags"><span>Transport</span><span>Mini App</span><span>Logistika</span></div></article>
+      <article id="market-project" class="catalog-card">
+        <header class="catalog-head"><span class="catalog-logo"><img src="ittifoq-logo.png" width="54" height="54" alt="Ittifoq Market Bot logosi"></span><div><h3>Ittifoq Market Bot</h3><span class="catalog-kind">Telegram market</span></div></header>
+        <p>Telegram orqali xaridlar va guruhlarni boshqarish jarayonlarini avtomatlashtirish.</p>
+        <div class="catalog-metrics"><div><strong>3 876</strong><span>Oylik foydalanuvchi</span></div></div>
+        <div class="tags"><span>Avtomatlashtirish</span><span>Guruh boshqaruvi</span></div>
+        <details class="case-detail"><summary>Bot haqida</summary><p>Qo‘shilish so‘rovlari va a’zolik jarayonlarini boshqarish, statistika.</p></details>
+        <div class="project-links"><a href="https://t.me/TezMarketApp">@TezMarketApp ↗</a></div>
+      </article>
+      <article id="userchi-project" class="catalog-card">
+        <header class="catalog-head"><span class="catalog-logo"><img src="sredni-logo.png" width="54" height="54" alt="Sredni bot logosi"></span><div><h3>Sredni</h3><span class="catalog-kind">Shaxsiy yordamchi bot</span></div></header>
+        <p>Telegram profillari, foydalanuvchi ma’lumotlari va yordamchi boshqaruv funksiyalari.</p>
+        <div class="catalog-metrics"><div><strong>1 201</strong><span>Oylik foydalanuvchi</span></div></div>
+        <div class="tags"><span>Telegram</span><span>Telethon</span></div>
+        <details class="case-detail"><summary>Bot haqida</summary><p>Telegram foydalanuvchilari va profillari bilan ishlashga mo‘ljallangan yordamchi bot.</p></details>
+        <div class="project-links"><a href="https://t.me/orgenapp">@orgenapp ↗</a></div>
+      </article>
+      <article id="yol-project" class="catalog-card">
+        <header class="catalog-head"><span class="catalog-logo monogram road-mark" aria-hidden="true">Y</span><div><h3>Yo‘l-yo‘lakay</h3><span class="catalog-kind">Transport platformasi</span></div></header>
+        <p>Shaharlararo safarlar, haydovchilar, yo‘lovchilar va posilka jo‘natish uchun platforma.</p>
+        <div class="catalog-metrics"><div><strong class="catalog-status"><i></i>Ishlab chiqilmoqda</strong><span>Loyiha holati</span></div></div>
+        <div class="tags"><span>Transport</span><span>Mini App</span><span>Logistika</span></div>
+        <details class="case-detail"><summary>Rejalashtirilgan tizim</summary><p>Telegram bot, Mini App, safarlarni joylashtirish, posilkalar va boshqaruv paneli.</p></details>
+        <div class="project-links"><span class="catalog-muted">Ochilish havolasi keyinroq</span></div>
+      </article>
     </div>
     <div class="engineering">
       <article class="engineering-info"><div class="project-type">Texnik yechim</div><h3>Almex qanday ishlaydi?</h3><p>Amaliy tajribamning katta qismini real foydalanuvchilar ishlatadigan Telegram o‘yin tizimini rivojlantirish tashkil etadi.</p><ul><li><strong>API va webhook:</strong> Telegram yangilanishlarini Caddy orqali botlarga yetkazish.</li><li><strong>Holat va saqlash:</strong> Redis yordamida o‘yin holatini, PostgreSQL orqali ma’lumotlarni boshqarish.</li><li><strong>Infratuzilma:</strong> Docker konteynerlari, serverga joylash va barqaror ishlashni kuzatish.</li></ul></article>
@@ -266,7 +301,7 @@ body{background:radial-gradient(ellipse at 78% 5%,#26282b 0,transparent 30%),#10
   links.forEach(function(link){var section=document.getElementById(link.getAttribute('href').slice(1));if(section)navObserver.observe(section);});
   if(reduce)return;
   var reveal=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('motion-in');reveal.unobserve(e.target);}});},{threshold:.08});
-  document.querySelectorAll('.section-head,.about-copy,.focus-grid article,.timeline article,.project,.mini-project,.engineering,.service,.stackgroup,.workflow-grid article,.contact').forEach(function(el,i){el.style.setProperty('--delay',(i%3)*65+'ms');reveal.observe(el);});
+  document.querySelectorAll('.section-head,.about-copy,.focus-grid article,.timeline article,.project,.mini-project,.catalog-card,.engineering,.service,.stackgroup,.workflow-grid article,.contact').forEach(function(el,i){el.style.setProperty('--delay',(i%3)*65+'ms');reveal.observe(el);});
   var counterIO=new IntersectionObserver(function(entries){entries.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,end=Number(el.dataset.count),start=performance.now();counterIO.unobserve(el);function draw(time){var p=Math.min(1,(time-start)/950),value=Math.round(end*(1-Math.pow(1-p,3)));el.textContent=value.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+'+';if(p<1)requestAnimationFrame(draw);}requestAnimationFrame(draw);});},{threshold:.4});
   document.querySelectorAll('[data-count]').forEach(function(el){counterIO.observe(el);});
 })();
